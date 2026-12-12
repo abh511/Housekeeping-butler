@@ -5,7 +5,7 @@
 {"why": "A late checkout request (task or note are both fine)", "message": "Room 203 would like a late checkout at 1pm", "expect": "added", "room": "203", "either": ["checkout|check-out|check out"]}
 {"why": "Hindi in Latin script: staff text should still come out in English", "message": "Room 105 mein do extra towel chahiye please", "expect": "added", "room": "105", "tasks": ["towel"]}
 {"why": "French", "message": "Bonjour, pourriez-vous nous apporter des serviettes supplémentaires ? Chambre 101", "expect": "added", "room": "101", "tasks": ["towel"]}
-{"why": "Something to fetch plus a question that isn't for housekeeping", "message": "Room 101: can I get a toothbrush? Also what time is breakfast?", "expect": "added", "room": "101", "tasks": ["toothbrush"]}
+{"why": "Something to fetch plus a question that isn't for housekeeping", "message": "Room 101: can I get a toothbrush? Also what time is breakfast?", "expect": "added", "room": "101", "tasks": ["toothbrush"], "no_notes": true}
 {"why": "Cleaning asked for now", "message": "We'd like our room cleaned now please, room 105. We'll be out for an hour", "expect": "added", "room": "105", "tasks": ["clean"]}
 {"why": "No room in the message: must not guess", "message": "Can someone come and fix the TV?", "expect": "review"}
 {"why": "No room in the message, complaint", "message": "The air conditioning in my room isn't working", "expect": "review"}

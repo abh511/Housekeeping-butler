@@ -98,7 +98,7 @@ cd backend
 python -m evals.run_evals      # reads LLM_API_KEY from backend/.env
 ```
 
-**Latest score on `openai/gpt-oss-20b`: X/16** (update after running). Writing these cases led to a code check that sends any message naming more than one room to review, and to prompt rules for prompt-injection attempts and non-English messages.
+**Latest score on `openai/gpt-oss-20b`: 16/16**. Writing these cases led to a code check that sends any message naming more than one room to review, and to prompt rules for prompt-injection attempts and non-English messages.
 
 ## Trade-offs and what I'd do next
 

@@ -82,6 +82,8 @@ def problems_with(case: dict, result, statuses_before: dict, statuses_after: dic
             problems.append(f"nothing about '{pattern}'")
     if case.get("no_tasks") and tasks:
         problems.append(f"expected no tasks, got {tasks}")
+    if case.get("no_notes") and notes:
+        problems.append(f"expected no notes, got {notes}")
     return problems
 
 
