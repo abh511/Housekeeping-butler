@@ -99,3 +99,12 @@ def test_offline_parser_reviews_the_whole_message_if_any_clause_is_unknown(clien
     result = client.post("/api/guest-requests", json={"room_number": "102", "message": "Towels and fix the shower"}).json()
     assert result["status"] == "needs_review"
     assert room(client, "102")["tasks"] == []
+
+
+def test_a_message_naming_two_rooms_goes_to_review(client, parser):
+    parser.answer = answer("101", [("task", "Bring extra towels")])
+
+    response = client.post("/api/guest-requests", json={"message": "Towels for room 101 or 102?"})
+
+    assert response.json()["status"] == "needs_review"
+    assert response.json()["review_reason"] == "The message mentions more than one room (101, 102)."

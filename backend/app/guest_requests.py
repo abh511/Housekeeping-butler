@@ -99,6 +99,11 @@ def _check(
             return None, f"No guest is staying in room {room_number}."
         return room_number, None
 
+    rooms_in_message = sorted(
+        room.number for room in session.exec(select(Room)) if re.search(rf"\b{re.escape(room.number)}\b", message)
+    )
+    if len(rooms_in_message) > 1:
+        return None, f"The message mentions more than one room ({', '.join(rooms_in_message)})."
     if not mentioned:
         return None, "The message doesn't say which room."
     # Guard against a made-up room: the number must really appear in the message.
